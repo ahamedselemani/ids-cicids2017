@@ -8,9 +8,9 @@ normal des attaques (classification binaire) et identifier le type d'attaque (mu
 
 | Membre | Rôle principal |
 |--------|----------------|
-| Prénom Nom 1 | Données : nettoyage, préparation (F1, F2) |
-| Prénom Nom 2 | Modélisation : entraînement, réglage (F3, F4) |
-| Prénom Nom 3 | Évaluation et restitution (F5, F6) |
+| Soniya Ahamed Selemani | Données : nettoyage, préparation (F1, F2) |
+| Nabintou Diaby| Modélisation : entraînement, réglage (F3, F4) |
+| Clement Adama Josue Sagna | Évaluation et restitution (F5, F6) |
 
 ## Structure du dépôt
 
