@@ -1,0 +1,28 @@
+# Données et modèles (trop volumineux pour GitHub)
+data/raw/*
+data/processed/*
+models/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!models/.gitkeep
+*.csv
+*.parquet
+*.zip
+*.joblib
+*.pkl
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
