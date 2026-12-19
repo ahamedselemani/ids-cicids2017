@@ -8,18 +8,18 @@ réseau normal des attaques (binaire) et identifier le type d'attaque (multiclas
 
 | Membre | Rôle |
 |--------|------|
-| Soniya Ahamed Selemani | Données : exploration, nettoyage, préparation |
-| Nabintou Diaby | Modélisation : modèles, déséquilibre, validation croisée, modèle final |
-| Clément [nom] | Évaluation : métriques, figures, interprétation |
+| Soniya Ahamed Selemani | Données : exploration, nettoyage, préparation, intégration du dépôt |
+| Nabintou Diaby | Modélisation : modèles, déséquilibre, validation croisée, modèles finaux |
+| Josué Clément | Évaluation : métriques, figures, interprétation, interface de démonstration |
 
-## Résultats principaux (LightGBM)
+## Résultats du modèle final (LightGBM, jeu de test de 499 596 flux)
 
-| Tâche | Résultat | Seuil du sujet |
+| Critère | Résultat | Seuil du sujet |
 |---|---|---|
-| Binaire – rappel des attaques | 99,9 % | ≥ 95 % |
-| Binaire – précision | 99,1 % | ≥ 95 % |
+| Binaire – rappel des attaques | 99,92 % | ≥ 95 % |
+| Binaire – précision | 99,14 % | ≥ 95 % |
 | Binaire – taux de faux positifs | 0,18 % | ≤ 1 % |
-| Multiclasse – F1 macro (validation croisée 5 plis) | 0,897 ± 0,022 | ≥ 0,80 |
+| Multiclasse – F1 macro | 0,852 (0,897 ± 0,022 en validation croisée) | ≥ 0,80 |
 
 ## Installation
 
@@ -33,7 +33,7 @@ réseau normal des attaques (binaire) et identifier le type d'attaque (multiclas
 
 Les données ne sont pas versionnées (environ 885 Mo).
 Télécharger `MachineLearningCSV.zip` sur la page CIC-IDS2017 de l'University of New Brunswick
-(unb.ca/cic/datasets/ids-2017.html) et placer les 8 fichiers CSV dans `data/raw/`.
+(https://www.unb.ca/cic/datasets/ids-2017.html) et placer les 8 fichiers CSV dans `data/raw/`.
 
 ## Lancer le projet (dans l'ordre, depuis la racine)
 
@@ -41,20 +41,40 @@ Télécharger `MachineLearningCSV.zip` sur la page CIC-IDS2017 de l'University o
 |---|---|---|
 | `notebooks/01_as_exploration.py` | Analyse exploratoire, figures `eda_*` | ~5 min |
 | `notebooks/02_diaby_modeles_echantillon.py` | 3 modèles sur un échantillon de 100 000 flux | ~5 min |
-| `notebooks/evaluation.py` | Évaluation complète, figures `eval_*`, SHAP | ~10 min |
-| `notebooks/04_diaby_modele_final.py` | Validation croisée, modèle final binaire | ~30 min |
-| `notebooks/05_diaby_multiclasse_final.py` | Modèle final multiclasse | ~5 min |
+| `notebooks/evaluation.py` | Évaluation des 3 modèles, figures `eval_*`, SHAP | ~10 min |
+| `notebooks/04_diaby_modele_final.py` | Validation croisée 5 plis, modèle final binaire | ~30 min |
+| `notebooks/05_diaby_multiclasse_final.py` | Essai multiclasse sur gros volume (non retenu, voir rapport) | ~5 min |
+| `notebooks/06_diaby_multiclasse_echantillon.py` | Modèle final multiclasse | ~5 min |
 
-Le nettoyage des données est dans `src/data.py`. Les modèles sauvegardés sont dans `models/`,
-les figures dans `reports/figures/`.
+Le nettoyage est dans `src/data.py`. Les modèles sauvegardés sont dans `models/`
+(`lightgbm_binaire.joblib`, `lightgbm_multiclasse.joblib`), les figures dans `reports/figures/`.
+
+## Interface de démonstration (React + API Python)
+
+Nécessite Node.js (version LTS, https://nodejs.org) et les modèles dans `models/`.
+
+Terminal 1 – API Python (depuis la racine du projet) :
+
+    uvicorn app.api.main:app --reload
+
+Terminal 2 – interface React :
+
+    cd app/web
+    npm install
+    npm run dev
+
+Ouvrir http://localhost:5173, puis « Analyser le fichier d'exemple » (273 flux du jeu de test,
+jamais vus à l'entraînement, dans `app/demo/exemple_flux.csv`).
 
 ## Structure
 
     data/raw/            CSV CICIDS2017 (non versionnés)
     notebooks/           scripts d'analyse et de modélisation
     src/                 chargement et nettoyage des données
-    models/              modèles LightGBM sauvegardés (.joblib)
-    reports/figures/     figures pour le rapport
+    models/              modèles LightGBM sauvegardés
+    reports/figures/     figures du rapport
+    app/api/             API FastAPI (prédictions avec les modèles sauvegardés)
+    app/web/             interface React de démonstration
 
 ## Références
 
