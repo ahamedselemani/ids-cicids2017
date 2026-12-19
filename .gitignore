@@ -30,3 +30,5 @@ Thumbs.db
 app/web/node_modules/
 app/web/dist/
 !app/demo/exemple_flux.csv
+
+!reports/*.csv
