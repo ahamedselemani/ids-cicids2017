@@ -1,0 +1,39 @@
+{
+  "validation_croisee": {
+    "binaire_rappel": {
+      "moyenne": 0.9979756964464238,
+      "ecart_type": 0.0005969810848950352
+    },
+    "binaire_precision": {
+      "moyenne": 0.994882267064322,
+      "ecart_type": 0.0006437931587529936
+    },
+    "binaire_f1": {
+      "moyenne": 0.9964263711920787,
+      "ecart_type": 0.0004204334375752407
+    },
+    "multiclasse_f1_macro": {
+      "moyenne": 0.8968401447599161,
+      "ecart_type": 0.022358179368776106
+    }
+  },
+  "test_binaire": {
+    "rappel": 0.9992483410652416,
+    "precision": 0.9914236107065034,
+    "taux_faux_positifs": 0.001775843223927557
+  },
+  "test_multiclasse": {
+    "f1_macro": 0.8521317373120041,
+    "f1_pondere": 0.9984227378740419
+  },
+  "test_multiclasse_premiere_version": {
+    "f1_macro": 0.23957556979291758,
+    "f1_pondere": 0.7484453969031385
+  },
+  "test_multiclasse_essais_rates": [
+    {
+      "f1_macro": 0.16647356685157724,
+      "f1_pondere": 0.3473426041175431
+    }
+  ]
+}
